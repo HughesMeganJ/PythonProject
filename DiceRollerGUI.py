@@ -3,6 +3,7 @@
 from builtins import max, min, int, range 
 import tkinter as tk
 from tkinter import ttk
+from PIL import Image, ImageTk
 import random
 
 # CREATE DICE ROLLER CLASS
@@ -14,6 +15,18 @@ class DiceRollerApp:
         # Set window size and simulation status
         self.root.geometry("500x800")
         self.root.resizable(True, True)
+        
+        # Load background image
+        self.background_image = Image.open("GUIbackground.jpg")
+        self.background_image = self.background_image.resize((500, 800))
+        self.background_photo = ImageTk.PhotoImage(self.background_image)
+
+        # Display background image
+        self.background_lbl = tk.Label(
+            self.root,
+            image=self.background_photo
+        )
+        self.background_lbl.place(x=0, y=0, relwidth=1, relheight=1)
 
         # Color palette
         self.colors = {
