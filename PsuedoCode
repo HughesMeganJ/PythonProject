@@ -1,0 +1,87 @@
+# IMPORT REQUIRED LIBRARIES
+
+
+# CREATE DICE ROLLER CLASS
+    # Initialize the GUI window
+    # Set window size and simulation status
+
+    # Define color palette
+
+    # Set character information
+
+    # Set character ability modifiers
+    # Calculate proficiency bonus based on character level
+
+    # Configure window background
+
+    # Configure GUI styles
+        # Set general label styles
+        # Set title and character label styles
+        # Set frame styles
+        # Set button styles and hover effects
+        # Set dropdown and spinbox styles
+        # Set proficiency checkbox style
+
+    # Create GUI widgets
+
+
+# CREATE GUI WIDGETS
+    # Create title and character information
+
+    # Create settings frame
+        # Create dice type selection
+        # Set default dice type
+
+        # Create dice quantity selection
+        # Set default dice quantity
+
+        # Create ability selection
+        # Set default ability
+
+        # Create roll mode selection
+        # Set default roll mode
+
+        # Create proficiency checkbox
+
+    # Create roll button
+
+    # Create results frame
+        # Create individual roll output
+        # Create decorative divider
+        # Create final total output
+
+
+# ROLL DICE FUNCTION
+    # Check if simulation is over
+
+    # Get dice settings
+    # Get selected ability modifier
+    # Add proficiency bonus if checked
+    # Get selected roll mode
+
+    # Generate random dice rolls
+
+    # Apply selected roll mode
+        # If advantage, keep highest roll
+        # If disadvantage, keep lowest roll
+        # Otherwise, calculate total of all rolls
+
+    # Check for critical success or failure
+        # If natural 20, display critical success
+        # If natural 1, display critical failure and end simulation
+
+    # Calculate final total with modifiers
+
+    # Format individual dice results
+    # Format ability modifier and proficiency
+
+    # Display individual roll results
+    # Display final total
+
+    # Handle errors with dice or roll settings
+
+
+# RUN DICE ROLLER
+    # Create GUI window
+    # Initialize dice roller application
+    # Run GUI main loop
