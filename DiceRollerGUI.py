@@ -1,17 +1,19 @@
-#I still have to import the builtins for some reason 
+#Import req. libraries
+#I still have to import the builtins - this is a personal issue unresolved with VSCode. 
 from builtins import max, min, int, range 
 import tkinter as tk
 from tkinter import ttk
 import random
 
-
+# CREATE DICE ROLLER CLASS
 class DiceRollerApp:
     def __init__(self, root):
+         # Initialize the GUI window
         self.root = root
         self.root.title("Python GUI Dice Roller")
-        self.root.geometry("500x700")
+        # Set window size and simulation status
+        self.root.geometry("500x800")
         self.root.resizable(True, True)
-        self.sim_over = False
 
         # Color palette
         self.colors = {
@@ -28,7 +30,8 @@ class DiceRollerApp:
             "input_text": "#29243D"
         }
 
-        # Character attributes - Hard coded for now, but could be extended to allow user input
+        # Character info - Hard coded for now, but could be extended to allow user input later 
+
         self.character_name = "Astraea"
         self.character_level = 5
         self.character_class = "Sorcerer"
@@ -42,13 +45,14 @@ class DiceRollerApp:
             "WIS": 1,
             "CHA": 4
         }
-                # Proficiency bonus scales with level: +2 at levels 1-4, +3 at 5-8, etc.
+
+        # Calculate proficiency bonus based on character level
         self.proficiency_bonus = 2 + (self.character_level - 1) // 4
 
         # Configure window background color
         self.root.configure(bg=self.colors["background"])
 
-        # Configure styles 
+        # Configure GUI styles
         self.style = ttk.Style()
         self.style.theme_use("clam")
 
@@ -60,7 +64,7 @@ class DiceRollerApp:
             font=("Bitstream Charter", 11)
         )
 
-        # Configure styles for specific labels and frames
+        # Set title and character label styles
         self.style.configure(
             "Title.TLabel",
             background=self.colors["background"],
@@ -68,6 +72,7 @@ class DiceRollerApp:
             font=("Bitstream Charter", 18, "bold")
         )
 
+        # Set frame styles
         self.style.configure(
             "Character.TLabel",
             background=self.colors["background"],
@@ -75,7 +80,7 @@ class DiceRollerApp:
             font=("Bitstream Charter", 12, "bold")
         )
         
-        # Configure styles for LabelFrames
+        # Set button styles and hover effects
         self.style.configure(
             "TLabelFrame",
             background=self.colors["panel"],
@@ -85,7 +90,7 @@ class DiceRollerApp:
             relief="groove"
         )
 
-        # Configure styles for LabelFrame labels
+        # Set dropdown and spinbox styles
         self.style.configure(
             "TLabelFrame.Label",
             background=self.colors["panel"],
@@ -132,7 +137,7 @@ class DiceRollerApp:
             foreground=[("readonly", self.colors["input_text"])]
         )
 
-        #Holy more configuration 
+        #Holy smoke more configuration 
         #style the number box with the up/down arrows so it matches the Combobox colors.
         self.style.configure(
             "TSpinbox",
@@ -153,9 +158,9 @@ class DiceRollerApp:
         self.create_widgets()
 
 
-#create the GUUI widgets 
+# CREATE GUI WIDGETS
     def create_widgets(self):
-        # Title
+        # Create title and character information
         title_lbl = ttk.Label(
             self.root,
             text="🎲 Advanced Dice Roller 🎲",
@@ -193,7 +198,7 @@ class DiceRollerApp:
         ).grid(row=0, column=0, sticky="w", pady=6)
 
 
-        # Dice type selection combobox - choose num of sides of dice and don't allow user to dink with it 
+        # Create dice type selection
         self.dice_type = ttk.Combobox(
             settings_frame,
             values=["4", "6", "8", "10", "12", "20", "100"],
@@ -201,7 +206,7 @@ class DiceRollerApp:
             state="readonly"
         )
 
-        #Set default dice type to d20
+        # Set default dice type
         self.dice_type.set("20")
         self.dice_type.grid(row=0, column=1, padx=8, pady=6)
 
@@ -219,11 +224,11 @@ class DiceRollerApp:
             width=12,
             state="readonly"
         )
-        #Set default number of dice to 1 dice for a standard d20 roll 
+       # Set default dice quantity
         self.dice_count.set("1")
         self.dice_count.grid(row=1, column=1, padx=8, pady=6)
 
-        # Ability roll type label 
+        # Create ability selection
         ttk.Label(
             settings_frame,
             text="Roll Type:"
@@ -237,6 +242,7 @@ class DiceRollerApp:
             width=12,
             state="readonly"
         )
+
         #Set default roll type to Constuition 
         self.roll_type.set("CON")
         self.roll_type.grid(row=2, column=1, padx=8, pady=6)
@@ -347,32 +353,31 @@ class DiceRollerApp:
             fill="x"
         )
 
-    # Function to roll the dice based on user settings
+    # ROLL DICE FUNCTION
+    # Check if simulation is over
     def roll_dice(self):
-        if self.sim_over: 
-            return 
         try:
-            # Get dice settings from dice class 
+            # Get dice settings
             sides = int(self.dice_type.get())
             count = int(self.dice_count.get())
 
-            # Get selected ability and modifier from dice class
+            # Get selected ability modifier
             roll_type = self.roll_type.get()
-            # Ability modifier plus proficiency bonus (if checked)
+            # Add proficiency bonus if checked
             ability_mod = self.character_modifiers[roll_type]
             prof = self.proficiency_bonus if self.proficient.get() else 0
             modifier = ability_mod + prof
 
-            # Get selected roll mode from dice class
+             # Get selected roll mode
             roll_mode = self.roll_mode.get()
 
-            # Generate random dice rolls
+             # Generate random dice rolls
             rolls = [
                 random.randint(1, sides)
                 for _ in range(count)
             ]
 
-            # Apply the selected roll mode
+             # Apply selected roll mode
 
             #Store nat roll so if it's a nat 1 or 20, we can print crit fail/success
             natural_roll = None 
@@ -396,7 +401,7 @@ class DiceRollerApp:
                     natural_roll = rolls[0]
 
 
-            #logic to Print if the roll was a crit success/failure 
+            # Check for critical success or failure
             crit_text = ""
             total_color = self.colors["total"]
 
@@ -406,9 +411,8 @@ class DiceRollerApp:
 
             # if nat 1 
             elif sides == 20 and natural_roll == 1:
-                crit_text = "\nCritcal Failure!"
+                crit_text = "\nCritical Failure!"
                 total_color = "#FF8A8A"
-                self.sim_over = True
                 
                 
             # Add the ability modifier based on selection in GUI
